@@ -68,6 +68,8 @@ client. Submodules `mcpelauncher-client`, `game-window` and `libc-shim` point at
   force-exits when the game's own shutdown wedges after Quit.
 - `libc-shim`: monotonic condvar deadlines are honored on macOS (Darwin has no `pthread_condattr_setclock`),
   which removes a spinning NetherNet thread that pinned a full core at the main menu.
+- Linux x86_64: Bedrock 1.26.60.4 works with the `mcpelauncher-updates` compatibility mod enabled.
+  `libc-shim` supplies the pointer-returning `__gnu_strerror_r` ABI required by its native libraries.
 - `game-window`: `hide()` and `isFocused()`.
 
 macOS: `scripts/build-macos-client.sh --install` builds the client and drops it into an installed
